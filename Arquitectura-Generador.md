@@ -1,23 +1,47 @@
 En esta sección se describen los principales elementos que conforman a un generador, utilizando la arquitectura de implementación kukulkan.
 
+# Descripción de un componente
+
+Antes de comenzar, se describe la nomenclatura utilizada para el nombrado de los diferentes componentes que se utilizan en la presente arquitectura de referencia, así como también se mostrarán los usos comunes y sus relaciones.
+
+Cada nombre, referenciado aquí, está compuesto de dos partes a saber:
+
+**\<Name\>** **\<LayerComponent\>**
+ 
+en donde:
+
+**\<Name\>**: es el nombre del componente que se desea instanciar y su definición dependerá del diseñador e implementador del componente.
+
+**\<LayerComponent\>**: es el nombre que hace referencia a los componentes que conforman a una capa arquitectónica o subsistema. Este elemento no se puede modificar, se encuentra predefinido y es un estándar utilizado a lo largo de todo el desarrollo de componente. En cada capa se tendrá su propio nombrado y deberá de respetarse.
+
+En lo que resta, nos enfocaremos en la definición de cada capa del componente, los elementos que la constituyen y los lineamientos a los que nos tendremos que apegar. Por simplicidad, se omite la extensión de los archivos a utilizar.
+
+# Descripción de un Generador
+
 Un generador, está compuesto de dos elementos principales:
 
 1. Código del generador.
 2. Plantillas del generador.
 
-### Arquitectura Lógica del componente
+## Arquitectura Lógica de un generador
 
 La arquitectura lógica se representa con dos vista, mismas que corresponden al código del generador y las plantillas del generador.
 
-#### Código del generador
-![Código fuente](https://github.com/kukulkan-project/resources/blob/master/plugin-source-code.png | width=100)
+### Código del generador
 
-#### Plantillas del generador
+La estructura del código para el generador, se representa enla siguiente imagen:
+
+<img src="https://github.com/kukulkan-project/resources/blob/master/plugin-source-code.png" width="500" height="500" title="Código del generador">
+
+### Plantillas del generador
+
+La estructura en dónde se guardan las plantillas de un generador, muestra en la siguiente imagen: 
+ 
 ![login-model](https://github.com/kukulkan-project/resources/blob/master/plugin-resources.png)
 
-### Arquitectura Física del componente
+### Arquitectura Física del generador
 
-La arquitectura física del componente, se representa con una vista de carpetas, misma que representa la estructura de un proyecto estándar:
+La arquitectura física del generador, se representa con una vista de carpetas, misma que representa la estructura de un proyecto estándar:
 
 ```
 ├───.mvn
@@ -41,7 +65,40 @@ La arquitectura física del componente, se representa con una vista de carpetas,
     └───test
         └───resources
 ```
-Un componente está conformado por cinco principales capas; commands, config, generator, útil y template. A continuación, se describe cada una de ellas y los elementos que contiene:
+
+A continuación se describe a cada una de las capas antes expuestas.
+
+## La capa comandos
+
+La capa comandos contiene la implementación de los comandos que se instrumentarán en el componente y qué serán utilizados a través de la shell de kukulkan. Kukulkan está inspirado en el marco de trabajo de Spring Shell. Para mayor información sobre la implementación de un comando, se puede consultar la documentación de Spring Shell(https://docs.spring.io/spring-shell/docs/current-SNAPSHOT/reference/htmlsingle).
+
+Los principales elementos que están contenidos en esta capa son los siguientes:
+
+1. **\<Name>**Command 
+2. **\<Name>**Args
+
+El componente **<Name>**Command contiene toda la implementación de un comando y los argumentos que éste recibe están definidos y encapsulados dentro del componente **<Name>**Args.
+ 
+A continuación, se describen los lineamientos a los que está sujeta esta capa:
+Lineamientos para el componente **<Name>**Command:
+ 
+1. deberá de ser decorada a través de la anotación “@ShellComponent”
+
+2. deberá de extender a la clase “mx.infotec.dads.kukulkan.shell.commands.AbstractCommand”
+3. deberá de tener una propiedad que le permita generar mensajes de log y deberá de ser de la siguiente manera: private static final Logger LOGGER = LoggerFactory.getLogger(<Name>Command.class);
+4. deberá de utilizar la clase “<Name>Generator” a través de la anotación de @autowired.
+5. deberá de tener al menos un método que implemente un comando.
+6. en caso de utilizar el componente <Name>Args, deberá der utilizado en el contexto de la definición del método.
+
+Lineamientos para el componente **<Name>**Args: 
+
+1. deberá de implementar a la interfaz “_Serializable_”.
+2. deberá de tener al menos la siguiente propiedad: 
+```java
+@Parameter
+private List<String> parameters = new ArrayList<>();
+```
+3. deberá de sobre escribir el método toString(), de tal manera que regrese información sobre los parámetros que éste contiene.
 
 #### Capa <commands>
 
