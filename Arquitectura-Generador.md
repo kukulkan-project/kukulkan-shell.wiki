@@ -5,7 +5,7 @@ Un generador, está compuesto de dos elementos principales:
 1. Código del generador.
 2. Plantillas del generador.
 
-### La arquitectura Lógica del componente
+### Arquitectura Lógica del componente
 
 La arquitectura lógica se representa con dos vista, mismas que corresponden al código del generador y las plantillas del generador.
 
@@ -41,4 +41,17 @@ La arquitectura física del componente, se representa con una vista de carpetas,
     └───test
         └───resources
 ```
-El componente está conformado por cinco capas; commands, config, generator, útil y template. A continuación, se describe cada una de ellas y los elementos que los conforman:
+Un componente está conformado por cinco principales capas; commands, config, generator, útil y template. A continuación, se describe cada una de ellas y los elementos que contiene:
+
+#### Capa <commands>
+
+La capa `commands` contiene la implementación de un comando en el shell, utilizando el api de spring shell
+
+#### Capa <config>
+
+#### Capa <generator>
+
+#### Capa <util>
+
+#### Capa <template>
+
