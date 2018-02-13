@@ -47,11 +47,11 @@ Un componente está conformado por cinco principales capas; commands, config, ge
 
 La capa `commands` contiene la implementación de un comando en el shell, utilizando el api de spring shell
 
-#### Capa <config>
+#### Capa config
 
-#### Capa <generator>
+#### Capa generator
 
-#### Capa <util>
+#### Capa util
 
-#### Capa <template>
+#### Capa template
 
