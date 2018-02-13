@@ -10,7 +10,7 @@ Un generador, está compuesto de dos elementos principales:
 La arquitectura lógica se representa con dos vista, mismas que corresponden al código del generador y las plantillas del generador.
 
 #### Código del generador
-![Código fuente](https://github.com/kukulkan-project/resources/blob/master/plugin-source-code.png)
+![Código fuente](https://github.com/kukulkan-project/resources/blob/master/plugin-source-code.png | width=100)
 
 #### Plantillas del generador
 ![login-model](https://github.com/kukulkan-project/resources/blob/master/plugin-resources.png)
