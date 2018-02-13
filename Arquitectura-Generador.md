@@ -5,10 +5,19 @@ Un generador, está compuesto de dos elementos principales:
 1. Código del generador.
 2. Plantillas del generador.
 
-El diagrama lógico de la arquitectura se muestra a continuación:
+### La arquitectura Lógica del componente
 
+La arquitectura lógica se representa con dos vista, mismas que corresponden al código del generador y las plantillas del generador.
 
-La estructura de un proyecto estándar, para la implementación de un generador,se muestra a continuación.
+#### Código del generador
+![Código fuente](https://github.com/kukulkan-project/resources/blob/master/plugin-source-code.png)
+
+#### Plantillas del generador
+![login-model](https://github.com/kukulkan-project/resources/blob/master/plugin-resources.png)
+
+### Arquitectura Física del componente
+
+La arquitectura física del componente, se representa con una vista de carpetas, misma que representa la estructura de un proyecto estándar:
 
 ```
 ├───.mvn
