@@ -98,13 +98,15 @@ Lineamientos para el componente **\<Name\>**Args:
 @Parameter
 private List<String> parameters = new ArrayList<>();
 ```
-3. deberá de sobre escribir el método toString(), de tal manera que regrese información sobre los parámetros que éste contiene.
+3. deberá de sobre escribir el método `toString()`, de tal manera que regrese información sobre los parámetros que éste contiene.
 
 La capa `commands` contiene la implementación de un comando en el shell, utilizando el api de spring shell
 
-#### Capa config
+## Capa config
 
-#### Capa generator
+En esta capa se deberán de agregar todas las clases de configuración utilizadas por spring-configuration
+
+## Capa generator
 
 La capa generator contiene la implementación propia de un generador.
 
@@ -113,16 +115,26 @@ Los principales elementos que están contenidos en esta capa son los siguientes:
 2. **\<Name\>**Context
 
 A continuación, se describen los lineamientos a los que está sujeta esta capa:
-Lineamientos para el componente **\<Name\>**Generator: 
 
-1. Deberá de ser decorada a través de la anotación “@GeneratorComponent”
-2. Deberá de extender a la clase “mx.infotec.dads.kukulkan.metamodel.generator.Generator”
-3.	Deberá de tener una propiedad que le permita generar mensajes de log y deberá de ser de la siguiente manera: private static final Logger LOGGER = LoggerFactory.getLogger(<Name>Generator.class);
-Lineamientos para el componente <Name>Context: 
-1.	deberá de extender a la clase “mx.infotec.dads.kukulkan.metamodel.context.BaseContext”
-2.	deberá de sobreescribir el método toString() que regrese un texto representativo del elemento de contexto
+#### Lineamientos para el componente **\<Name\>**Generator: 
+
+1. Deberá de ser decorada a través de la anotación `@GeneratorComponent`
+2. Deberá de extender a la clase `mx.infotec.dads.kukulkan.metamodel.generator.Generator`
+3. Deberá de tener una propiedad que le permita generar mensajes de log y deberá de ser de la siguiente manera:
+
+```java
+private static final Logger LOGGER = LoggerFactory.getLogger(<Name>Generator.class);
+```
+
+#### Lineamientos para el componente **\<Name\>**Context: 
+
+1. deberá de extender a la clase `mx.infotec.dads.kukulkan.metamodel.context.BaseContext`.
+2. deberá de sobreescribir el método `toString()` que regrese un texto representativo del elemento de contexto.
 
 #### Capa util
 
+En esta capa se agregarán los componentes con 
+
 #### Capa template
 
+En esta capa se deberán de agregar todos los componetes que sean necesarios para manejar los archivos template.
