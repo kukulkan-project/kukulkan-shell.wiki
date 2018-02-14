@@ -1,12 +1,10 @@
-Arquitectura de un Generador
-
 # Tabla de Contenido
 
 1. [Introducción](#introducción)
 2. [Descripción de un componente](#descripción-de-un-componente)
-3. [Descripción de un Generador](#descripción-de-un-generador)
-4. [Arquitectura Lógica de un generador](#arquitectura-lógica-de-un-generador)
-5. [Arquitectura Física del generador](#arquitectura-física-del-generador)
+3. [Arquitectura del Generador](#arquitectura-del-Generador)
+    1. [Arquitectura Lógica de un generador](#arquitectura-lógica-de-un-generador)
+    2. [Arquitectura Física del generador](#arquitectura-física-del-generador)
 
 # Introducción
 
@@ -26,14 +24,11 @@ en donde:
 
 <b>\<LayerComponent\></b>: es el nombre que hace referencia a los componentes que conforman a una capa arquitectónica o subsistema. Este elemento no se puede modificar, se encuentra predefinido y es un estándar utilizado a lo largo de todo el desarrollo de componente. En cada capa se tendrá su propio nombrado y deberá de respetarse.
 
-En lo que resta, nos enfocaremos en la definición de cada capa del componente, los elementos que la constituyen y los lineamientos a los que nos tendremos que apegar. Por simplicidad, se omite la extensión de los archivos a utilizar.
+En lo que resta, nos enfocaremos en la definición de cada capa del componente, los elementos que la constituyen y los lineamientos a los que nos tendremos que apegarnos. Por simplicidad, se omite la extensión de los archivos a utilizar.
 
-# Descripción de un Generador
+# Arquitectura del Generador
 
-Un generador, está compuesto de dos elementos principales:
-
-1. Código del generador.
-2. Plantillas del generador.
+La arquitectura de un generador, estará dividida en dos niveles de representación de la misma: arquitectura lógica y arquitectura física. En lo que resta, nos vamos a enfocar en la descripción detallada de cada una de estas representaciones.
 
 ## Arquitectura Lógica de un generador
 
