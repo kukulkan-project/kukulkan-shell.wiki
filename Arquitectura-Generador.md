@@ -93,6 +93,7 @@ Lineamientos para el componente <b>\<Name\></b>Args:
 
 1. deberá de implementar a la interfaz “_Serializable_”.
 2. deberá de tener al menos la siguiente propiedad: 
+
 ```java
 @Parameter
 private List<String> parameters = new ArrayList<>();
@@ -111,8 +112,8 @@ La capa generator contiene la implementación propia de un generador.
 
 Los principales elementos que están contenidos en esta capa son los siguientes:
 
-1.<b>\<Name\></b>Generator
-2.<b>\<Name\></b>Context
+1. <b>\<Name\></b>Generator
+2. <b>\<Name\></b>Context
 
 A continuación, se describen los lineamientos a los que está sujeta esta capa:
 
