@@ -1,11 +1,12 @@
 Arquitectura de un Generador
 
 # Tabla de Contenido
-1. [Introducción](#introduccion)
-2. [Descripción de un componente](#descripcion-de-un-componente)
-3. [Descripción de un Generador](#descripcion-de-un-generador)
-4. [Arquitectura Lógica de un generador](#arquitectura-logica-de-un-generador)
-5. [Arquitectura Física del generador](#arquitectura-fisica-del-generador)
+
+1. [Introducción](#introducción)
+2. [Descripción de un componente](#descripción-de-un-componente)
+3. [Descripción de un Generador](#descripción-de-un-generador)
+4. [Arquitectura Lógica de un generador](#arquitectura-lógica-de-un-generador)
+5. [Arquitectura Física del generador](#arquitectura-física-del-generador)
 
 # Introducción
 
