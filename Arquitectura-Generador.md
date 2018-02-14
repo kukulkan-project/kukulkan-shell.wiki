@@ -6,13 +6,13 @@ Antes de comenzar, se describe la nomenclatura utilizada para el nombrado de los
 
 Cada nombre, referenciado aquí, está compuesto de dos partes a saber:
 
-**\<Name\>** **\<LayerComponent\>**
+<b>\<Name\></b> <b>\<LayerComponent\></b>
  
 en donde:
 
-**\<Name\>**: es el nombre del componente que se desea instanciar y su definición dependerá del diseñador e implementador del componente.
+<b>\<Name\></b>: es el nombre del componente que se desea instanciar y su definición dependerá del diseñador e implementador del componente.
 
-**\<LayerComponent\>**: es el nombre que hace referencia a los componentes que conforman a una capa arquitectónica o subsistema. Este elemento no se puede modificar, se encuentra predefinido y es un estándar utilizado a lo largo de todo el desarrollo de componente. En cada capa se tendrá su propio nombrado y deberá de respetarse.
+<b>\<LayerComponent\></b>: es el nombre que hace referencia a los componentes que conforman a una capa arquitectónica o subsistema. Este elemento no se puede modificar, se encuentra predefinido y es un estándar utilizado a lo largo de todo el desarrollo de componente. En cada capa se tendrá su propio nombrado y deberá de respetarse.
 
 En lo que resta, nos enfocaremos en la definición de cada capa del componente, los elementos que la constituyen y los lineamientos a los que nos tendremos que apegar. Por simplicidad, se omite la extensión de los archivos a utilizar.
 
@@ -74,22 +74,22 @@ La capa comandos contiene la implementación de los comandos que se instrumentar
 
 Los principales elementos que están contenidos en esta capa son los siguientes:
 
-1. \<Name\>Command 
-2. \<Name\>Args
+1. <b>\<Name\></b>Command 
+2. <b>\<Name\></b>Args
 
-El componente \<**Name**\>Command contiene toda la implementación de un comando y los argumentos que éste recibe están definidos y encapsulados dentro del componente \<**Name**\>Args.
+El componente \<**Name**\>Command contiene toda la implementación de un comando y los argumentos que éste recibe están definidos y encapsulados dentro del componente <b>\<Name\></b>Args.
  
 A continuación, se describen los lineamientos a los que está sujeta esta capa:
-Lineamientos para el componente \<**Name**\>Command:
+Lineamientos para el componente <b>\<Name\></b>Command:
  
 1. deberá de ser decorada a través de la anotación `@ShellComponent`
 2. deberá de extender a la clase `mx.infotec.dads.kukulkan.shell.commands.AbstractCommand`
-3. deberá de tener una propiedad que le permita generar mensajes de log y deberá de ser de la siguiente manera: private static final Logger LOGGER = LoggerFactory.getLogger(<Name>Command.class);
-4. deberá de utilizar la clase “\<**Name**\>Generator” a través de la anotación de `@autowired`.
+3. deberá de tener una propiedad que le permita generar mensajes de log y deberá de ser de la siguiente manera: private static final Logger LOGGER = LoggerFactory.getLogger(<b><Name></b>Command.class);
+4. deberá de utilizar la clase “<b>\<Name\></b>Generator” a través de la anotación de `@autowired`.
 5. deberá de tener al menos un método que implemente un comando.
-6. en caso de utilizar el componente <Name>Args, deberá der utilizado en el contexto de la definición del método.
+6. en caso de utilizar el componente <b><Name></b>Args, deberá der utilizado en el contexto de la definición del método.
 
-Lineamientos para el componente **\<Name\>**Args: 
+Lineamientos para el componente <b>\<Name\></b>Args: 
 
 1. deberá de implementar a la interfaz “_Serializable_”.
 2. deberá de tener al menos la siguiente propiedad: 
@@ -111,12 +111,12 @@ La capa generator contiene la implementación propia de un generador.
 
 Los principales elementos que están contenidos en esta capa son los siguientes:
 
-1.\<Name\>Generator
-2.\<Name\>Context
+1.<b>\<Name\></b>Generator
+2.<b>\<Name\></b>Context
 
 A continuación, se describen los lineamientos a los que está sujeta esta capa:
 
-#### Lineamientos para el componente \<Name\>Generator: 
+#### Lineamientos para el componente <b>\<Name\></b>Generator: 
 
 1. Deberá de ser decorada a través de la anotación `@GeneratorComponent`
 2. Deberá de extender a la clase `mx.infotec.dads.kukulkan.metamodel.generator.Generator`
@@ -126,7 +126,7 @@ A continuación, se describen los lineamientos a los que está sujeta esta capa:
 private static final Logger LOGGER = LoggerFactory.getLogger(<Name>Generator.class);
 ```
 
-#### Lineamientos para el componente \<Name\>Context: 
+#### Lineamientos para el componente <b>\<Name\></b>Context: 
 
 1. deberá de extender a la clase `mx.infotec.dads.kukulkan.metamodel.context.BaseContext`.
 2. deberá de sobreescribir el método `toString()` que regrese un texto representativo del elemento de contexto.
