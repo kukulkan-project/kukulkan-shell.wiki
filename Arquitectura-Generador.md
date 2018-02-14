@@ -74,8 +74,8 @@ La capa comandos contiene la implementación de los comandos que se instrumentar
 
 Los principales elementos que están contenidos en esta capa son los siguientes:
 
-1. **\<Name>**Command 
-2. **\<Name>**Args
+1.\<Name>Command 
+2.\<Name>Args
 
 El componente **<Name>**Command contiene toda la implementación de un comando y los argumentos que éste recibe están definidos y encapsulados dentro del componente **<Name>**Args.
  
@@ -111,12 +111,13 @@ En esta capa se deberán de agregar todas las clases de configuración utilizada
 La capa generator contiene la implementación propia de un generador.
 
 Los principales elementos que están contenidos en esta capa son los siguientes:
-1. **\<Name\>**Generator
-2. **\<Name\>**Context
+
+1.\<Name\>Generator
+2.\<Name\>Context
 
 A continuación, se describen los lineamientos a los que está sujeta esta capa:
 
-#### Lineamientos para el componente **\<Name\>**Generator: 
+#### Lineamientos para el componente \<Name\>Generator: 
 
 1. Deberá de ser decorada a través de la anotación `@GeneratorComponent`
 2. Deberá de extender a la clase `mx.infotec.dads.kukulkan.metamodel.generator.Generator`
@@ -126,7 +127,7 @@ A continuación, se describen los lineamientos a los que está sujeta esta capa:
 private static final Logger LOGGER = LoggerFactory.getLogger(<Name>Generator.class);
 ```
 
-#### Lineamientos para el componente **\<Name\>**Context: 
+#### Lineamientos para el componente \<Name\>Context: 
 
 1. deberá de extender a la clase `mx.infotec.dads.kukulkan.metamodel.context.BaseContext`.
 2. deberá de sobreescribir el método `toString()` que regrese un texto representativo del elemento de contexto.
