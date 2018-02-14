@@ -74,18 +74,18 @@ La capa comandos contiene la implementación de los comandos que se instrumentar
 
 Los principales elementos que están contenidos en esta capa son los siguientes:
 
-1. \<Name>Command 
-2. \<Name>Args
+1. \<Name\>Command 
+2. \<Name\>Args
 
-El componente **\<Name\>**Command contiene toda la implementación de un comando y los argumentos que éste recibe están definidos y encapsulados dentro del componente **\<Name\>**Args.
+El componente \<**Name**\>Command contiene toda la implementación de un comando y los argumentos que éste recibe están definidos y encapsulados dentro del componente \<**Name**\>Args.
  
 A continuación, se describen los lineamientos a los que está sujeta esta capa:
-Lineamientos para el componente **\<Name\>**Command:
+Lineamientos para el componente \<**Name**\>Command:
  
 1. deberá de ser decorada a través de la anotación `@ShellComponent`
 2. deberá de extender a la clase `mx.infotec.dads.kukulkan.shell.commands.AbstractCommand`
 3. deberá de tener una propiedad que le permita generar mensajes de log y deberá de ser de la siguiente manera: private static final Logger LOGGER = LoggerFactory.getLogger(<Name>Command.class);
-4. deberá de utilizar la clase “<Name>Generator” a través de la anotación de @autowired.
+4. deberá de utilizar la clase “\<**Name**\>Generator” a través de la anotación de `@autowired`.
 5. deberá de tener al menos un método que implemente un comando.
 6. en caso de utilizar el componente <Name>Args, deberá der utilizado en el contexto de la definición del método.
 
