@@ -2,9 +2,16 @@
 
 1. [Introducción](#introducción)
 2. [Descripción de un componente](#descripción-de-un-componente)
-3. [Arquitectura del Generador](#arquitectura-del-Generador)
+3. [Arquitectura del Generador](#arquitectura-del-generador)
     1. [Arquitectura Lógica de un generador](#arquitectura-lógica-de-un-generador)
+        1. [Modelo Lógico del Generador](#modelo-lógico-del-generador)
+        2. [Modelo de Plantillas del Generador](#modelo-de-plantillas-del-generador)
     2. [Arquitectura Física del generador](#arquitectura-física-del-generador)
+        1. [Descripción de la capa comandos](#descripción-de-la-capa-comandos)
+        2. [Descripción de la capa config](#descripción-de-la-capa-config)
+        3. [Descripción de la capa generator](#descripción-de-la-capa-generator)
+        4. [Descripción de la capa util](#descripción-de-la-capa-util)
+        5. [Descripción de la capa template](#descripción-de-la-capa-template)
 
 # Introducción
 
@@ -32,15 +39,15 @@ La arquitectura de un generador, estará dividida en dos niveles de representaci
 
 ## Arquitectura Lógica de un generador
 
-La arquitectura lógica se representa con dos vista, mismas que corresponden al código del generador y las plantillas del generador.
+En esta vista, se exponen dos modelos para la representación de la arquitectura lógica del generador: **modelo lógico del generador** y **modelo de plantillas del generador**. Para ambas representaciones, se utilizará un diagrama de paquetes y clases, en el que se representarán los principales componentes que conforman al componente. La separación de la representación en dos modelos, es necesaria para enfatizar el modelo de plantillas que utiliza un generador y que está, se encuentra separa de la lógica que utiliza dichas plantillas.
 
-### Código del generador
+### Modelo Lógico del Generador
 
-La estructura del código para el generador, se representa enla siguiente imagen:
+La estructura del código para el generador, se representa en la siguiente imagen:
 
 <img src="https://github.com/kukulkan-project/resources/blob/master/plugin-source-code.png" width="500" height="500" title="Código del generador">
 
-### Plantillas del generador
+### Modelo de Plantillas del Generador
 
 La estructura en dónde se guardan las plantillas de un generador, muestra en la siguiente imagen: 
  
@@ -75,7 +82,7 @@ La arquitectura física del generador, se representa con una vista de carpetas, 
 
 A continuación se describe a cada una de las capas antes expuestas.
 
-## La capa comandos
+## Descripción de la capa comandos
 
 La capa comandos contiene la implementación de los comandos que se instrumentarán en el componente y qué serán utilizados a través de la shell de kukulkan. Kukulkan está inspirado en el marco de trabajo de Spring Shell. Para mayor información sobre la implementación de un comando, se puede consultar la documentación de Spring Shell(https://docs.spring.io/spring-shell/docs/current-SNAPSHOT/reference/htmlsingle).
 
@@ -109,11 +116,11 @@ private List<String> parameters = new ArrayList<>();
 
 La capa `commands` contiene la implementación de un comando en el shell, utilizando el api de spring shell
 
-## Capa config
+## Descripción de la capa config
 
 En esta capa se deberán de agregar todas las clases de configuración utilizadas por spring-configuration
 
-## Capa generator
+## Descripción de la capa generator
 
 La capa generator contiene la implementación propia de un generador.
 
@@ -139,10 +146,10 @@ private static final Logger LOGGER = LoggerFactory.getLogger(<Name>Generator.cla
 1. deberá de extender a la clase `mx.infotec.dads.kukulkan.metamodel.context.BaseContext`.
 2. deberá de sobreescribir el método `toString()` que regrese un texto representativo del elemento de contexto.
 
-#### Capa util
+## Descripción de la capa util
 
 En esta capa se agregarán los componentes con 
 
-#### Capa template
+## Descripción de la capa template
 
 En esta capa se deberán de agregar todos los componetes que sean necesarios para manejar los archivos template.
